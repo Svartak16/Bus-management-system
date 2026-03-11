@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusMS - Bus Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+            <div class="logo-icon">🚌</div>
+            <span>Bus<em>MS</em></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="buses.html">Buses</a></li>
+            <li class="show-logged-in" style="display:none"><a href="mybookings.html">My Bookings</a></li>
+            <li id="adminNavLink" style="display:none"><a href="admin.html">Admin</a></li>
+            <li id="userGreeting" style="display:none"></li>
+            <li class="show-logged-out"><a href="login.html">Login</a></li>
+            <li class="show-logged-out"><a href="register.html" class="btn-nav">Register</a></li>
+            <li class="show-logged-in" style="display:none"><a href="#" onclick="logout()" class="btn-nav">Logout</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-tag">
+        <span>🚀</span> India's #1 Bus Booking Platform
+    </div>
+    <h1>Travel <span class="highlight">Smarter</span>,<br>Book Faster</h1>
+    <p>Search buses, compare prices, and book tickets in seconds. Thousands of routes, real-time seat availability.</p>
+
+    <!-- Search Box -->
+    <div class="search-box" id="searchForm" style="display:grid">
+        <div class="input-group">
+            <label>From</label>
+            <input type="text" id="searchSource" placeholder="e.g. Mumbai" autocomplete="off">
+        </div>
+        <div class="input-group">
+            <label>To</label>
+            <input type="text" id="searchDest" placeholder="e.g. Pune" autocomplete="off">
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="searchBuses()">
+            🔍 Search
+        </button>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-icon">🚌</span>
+            <span class="stat-number count-up" data-target="50" data-suffix="+">0</span>
+            <span class="stat-label">Active Buses</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">🗺️</span>
+            <span class="stat-number count-up" data-target="100" data-suffix="+">0</span>
+            <span class="stat-label">Routes Covered</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">👥</span>
+            <span class="stat-number count-up" data-target="10000" data-suffix="+">0</span>
+            <span class="stat-label">Happy Passengers</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">⭐</span>
+            <span class="stat-number">4.9</span>
+            <span class="stat-label">Average Rating</span>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Buses -->
+<section>
+    <div class="container">
+        <div style="text-align:center;margin-bottom:2rem">
+            <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:800;margin-bottom:0.5rem">Popular Routes</h2>
+            <p style="color:var(--text-muted)">Most booked buses today</p>
+        </div>
+        <div class="buses-grid" id="featuredBuses">
+            <div class="spinner"></div>
+        </div>
+        <div style="text-align:center;margin-top:2rem">
+            <a href="buses.html" class="btn btn-secondary btn-lg">View All Buses →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section>
+    <div class="container">
+        <div style="text-align:center;margin-bottom:2rem">
+            <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:800;margin-bottom:0.5rem">Why Choose BusMS?</h2>
+            <p style="color:var(--text-muted)">Everything you need for a smooth journey</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon orange">⚡</div>
+                <h3>Instant Booking</h3>
+                <p>Book your seat in seconds with our lightning-fast booking system. No delays, no complications.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon blue">🔒</div>
+                <h3>Secure Payments</h3>
+                <p>Your data is protected with industry-standard encryption. Book with complete peace of mind.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon green">📊</div>
+                <h3>Real-time Availability</h3>
+                <p>See live seat availability across all buses and routes. Always up-to-date information.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon yellow">📱</div>
+                <h3>Easy Management</h3>
+                <p>View, manage, and cancel bookings from your personalized dashboard anytime, anywhere.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 BusMS - Bus Management System. Built with ❤️ using Node.js &amp; MySQL.</p>
+    <p style="margin-top:8px"><a href="login.html">Login</a> · <a href="register.html">Register</a> · <a href="buses.html">Browse Buses</a></p>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+function searchBuses() {
+    const source = document.getElementById('searchSource').value;
+    const destination = document.getElementById('searchDest').value;
+    window.location.href = `buses.html?source=${encodeURIComponent(source)}&destination=${encodeURIComponent(destination)}`;
+}
+// Allow Enter key search
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('searchDest')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') searchBuses();
+    });
+});
+</script>
+</body>
+</html>

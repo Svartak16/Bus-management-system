@@ -1,0 +1,301 @@
+# 🚌 Bus Management System
+
+A full-stack Bus Management System built with **Node.js**, **Express.js**, and **MySQL**.
+
+---
+
+## 📁 Project Structure
+
+```
+bus-management-system/
+├── frontend/
+│   ├── index.html          # Home page with search
+│   ├── login.html          # User login
+│   ├── register.html       # User registration
+│   ├── buses.html          # Bus listing & search
+│   ├── booking.html        # Ticket booking form
+│   ├── mybookings.html     # User's bookings
+│   ├── admin.html          # Admin dashboard
+│   ├── css/
+│   │   └── style.css       # Main stylesheet
+│   └── js/
+│       └── script.js       # Frontend JavaScript
+├── backend/
+│   ├── server.js           # Express server entry
+│   ├── db.js               # MySQL connection pool
+│   ├── routes/
+│   │   ├── auth.js         # /register, /login
+│   │   ├── bus.js          # Bus CRUD APIs
+│   │   └── booking.js      # Booking APIs
+│   └── package.json
+└── bus_management.sql      # Database schema + seed data
+```
+
+---
+
+## ⚙️ Tech Stack
+
+| Layer     | Technology          |
+|-----------|---------------------|
+| Frontend  | HTML5, CSS3, Vanilla JS |
+| Backend   | Node.js, Express.js |
+| Database  | MySQL               |
+| Auth      | JWT + bcrypt        |
+
+---
+
+## 🚀 Local Setup (VS Code)
+
+### Prerequisites
+- Node.js v18+ → https://nodejs.org
+- MySQL 8.0+ → https://dev.mysql.com/downloads/
+
+### Step 1: Clone / Download the project
+
+```bash
+git clone https://github.com/yourname/bus-management-system.git
+cd bus-management-system
+```
+
+### Step 2: Setup MySQL Database
+
+Open MySQL Workbench or terminal:
+
+```sql
+-- Create and populate database
+source /path/to/bus_management.sql;
+```
+
+Or via terminal:
+```bash
+mysql -u root -p < bus_management.sql
+```
+
+### Step 3: Create Admin User (Important!)
+
+After importing the SQL file, generate a proper bcrypt hash for the admin:
+
+```bash
+cd backend
+node -e "const bcrypt = require('bcrypt'); bcrypt.hash('admin123', 10).then(h => console.log(h));"
+```
+
+Then update the admin password:
+```sql
+USE bus_management;
+UPDATE users SET password='<paste_hash_here>' WHERE email='admin@busms.com';
+```
+
+### Step 4: Configure Database Credentials
+
+Edit `backend/db.js`:
+
+```javascript
+const dbConfig = {
+    host: 'localhost',
+    user: 'root',          // your MySQL username
+    password: 'YOUR_PASSWORD', // ← change this
+    database: 'bus_management',
+    port: 3306
+};
+```
+
+### Step 5: Install Dependencies & Start Backend
+
+```bash
+cd backend
+npm install
+node server.js
+```
+
+You should see:
+```
+================================================
+  🚌 Bus Management System - Server Started
+================================================
+  Server running at: http://localhost:3000
+================================================
+✅ MySQL Database connected successfully!
+```
+
+### Step 6: Open Frontend
+
+**Option A** – VS Code Live Server (recommended):
+- Install "Live Server" extension in VS Code
+- Right-click `frontend/index.html` → "Open with Live Server"
+- Frontend runs at `http://127.0.0.1:5500`
+
+**Option B** – Direct file:
+- Just open `frontend/index.html` in your browser
+- Note: Change `API_BASE` in `script.js` to `http://localhost:3000`
+
+---
+
+## 🔑 Default Credentials
+
+| Role  | Email              | Password  |
+|-------|--------------------|-----------|
+| Admin | admin@busms.com    | admin123  |
+
+> Remember to update the admin password hash after setup!
+
+---
+
+## 📡 API Reference
+
+### Auth
+| Method | Endpoint    | Description        | Auth Required |
+|--------|-------------|---------------------|---------------|
+| POST   | /register   | Register new user   | No            |
+| POST   | /login      | Login user          | No            |
+
+### Buses
+| Method | Endpoint              | Description         | Auth Required |
+|--------|----------------------|----------------------|---------------|
+| GET    | /buses               | Get available buses  | No            |
+| GET    | /buses/all           | Get all buses        | Admin         |
+| GET    | /buses/:id           | Get single bus       | No            |
+| POST   | /buses/addBus        | Add new bus          | Admin         |
+| PUT    | /buses/updateBus/:id | Update bus           | Admin         |
+| DELETE | /buses/deleteBus/:id | Delete bus           | Admin         |
+
+### Bookings
+| Method | Endpoint         | Description           | Auth Required |
+|--------|------------------|-----------------------|---------------|
+| POST   | /book            | Book a ticket         | User          |
+| GET    | /mybookings      | Get my bookings       | User          |
+| GET    | /allbookings     | Get all bookings      | Admin         |
+| PUT    | /cancel/:id      | Cancel booking        | User          |
+
+---
+
+## ☁️ AWS EC2 Deployment Guide
+
+### Step 1: Launch EC2 Instance
+1. Go to AWS Console → EC2 → Launch Instance
+2. Choose **Ubuntu 22.04 LTS** (free tier eligible)
+3. Instance type: **t2.micro**
+4. Create or select a key pair (.pem file)
+5. Security Group: Allow ports **22** (SSH), **80** (HTTP), **3000** (Node)
+6. Launch instance
+
+### Step 2: Connect via SSH
+
+```bash
+chmod 400 your-key.pem
+ssh -i your-key.pem ubuntu@<EC2_PUBLIC_IP>
+```
+
+### Step 3: Install Node.js
+
+```bash
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt-get install -y nodejs
+node --version  # Verify
+```
+
+### Step 4: Install MySQL
+
+```bash
+sudo apt update
+sudo apt install mysql-server -y
+sudo mysql_secure_installation
+sudo systemctl start mysql
+sudo systemctl enable mysql
+```
+
+### Step 5: Clone Project from GitHub
+
+```bash
+git clone https://github.com/yourname/bus-management-system.git
+cd bus-management-system
+```
+
+Or upload via SCP:
+```bash
+scp -i your-key.pem -r ./bus-management-system ubuntu@<EC2_IP>:/home/ubuntu/
+```
+
+### Step 6: Setup Database
+
+```bash
+sudo mysql -u root -p < bus_management.sql
+```
+
+### Step 7: Configure & Run Backend
+
+```bash
+cd backend
+# Edit db.js with your MySQL credentials
+nano db.js
+
+npm install
+node server.js
+```
+
+To keep it running after SSH exit, use PM2:
+```bash
+sudo npm install -g pm2
+pm2 start server.js --name "busms"
+pm2 startup
+pm2 save
+```
+
+### Step 8: Serve Frontend with Nginx (Optional)
+
+```bash
+sudo apt install nginx -y
+sudo cp -r /home/ubuntu/bus-management-system/frontend/* /var/www/html/
+```
+
+Edit nginx config to proxy API calls to Node:
+```bash
+sudo nano /etc/nginx/sites-available/default
+```
+
+Add inside `server {}`:
+```nginx
+location /api/ {
+    proxy_pass http://localhost:3000/;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection 'upgrade';
+    proxy_cache_bypass $http_upgrade;
+}
+```
+
+```bash
+sudo systemctl restart nginx
+```
+
+### Step 9: Access Your Website
+
+Open browser: `http://<EC2_PUBLIC_IP>`
+
+---
+
+## 🔒 Security Notes for Production
+
+1. **Change JWT Secret**: Update `JWT_SECRET` in `routes/auth.js` to a strong random string
+2. **Restrict CORS**: Update the `origin` in `server.js` to your domain
+3. **Use HTTPS**: Get SSL certificate via Let's Encrypt + Certbot
+4. **MySQL Security**: Use non-root MySQL user with limited privileges
+5. **Environment Variables**: Move secrets to `.env` using `dotenv` package
+
+---
+
+## 🐛 Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| `ECONNREFUSED` | Check MySQL is running: `sudo systemctl status mysql` |
+| `ER_ACCESS_DENIED` | Wrong credentials in `db.js` |
+| `Port 3000 in use` | `lsof -ti:3000 \| xargs kill` |
+| CORS error | Make sure backend is running on port 3000 |
+| Login fails | Verify admin password hash was updated in DB |
+
+---
+
+## 📜 License
+
+MIT License - Free to use and modify.

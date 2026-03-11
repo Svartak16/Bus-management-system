@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - BusMS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+            <div class="logo-icon">🚌</div>
+            <span>Bus<em>MS</em></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="buses.html">Buses</a></li>
+            <li class="show-logged-in" style="display:none"><a href="mybookings.html" class="active">My Bookings</a></li>
+            <li id="adminNavLink" style="display:none"><a href="admin.html">Admin</a></li>
+            <li id="userGreeting" style="display:none"></li>
+            <li class="show-logged-in" style="display:none"><a href="#" onclick="logout()" class="btn-nav">Logout</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<div class="page-header">
+    <h1>🎫 My Bookings</h1>
+    <p>View and manage all your ticket bookings</p>
+</div>
+
+<div class="bookings-container" id="bookingsContainer">
+    <div class="spinner"></div>
+</div>
+
+<footer>
+    <p>© 2026 BusMS - Bus Management System</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

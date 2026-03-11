@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - BusMS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+            <div class="logo-icon">🚌</div>
+            <span>Bus<em>MS</em></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li id="adminNavLink" style="display:none"><a href="admin.html" class="active">Admin</a></li>
+            <li id="userGreeting" style="display:none"></li>
+            <li class="show-logged-in" style="display:none"><a href="#" onclick="logout()" class="btn-nav">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-title">Overview</div>
+            <ul class="sidebar-nav">
+                <li><a href="#" data-section="dashboard" class="active">📊 Dashboard</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-title">Bus Management</div>
+            <ul class="sidebar-nav">
+                <li><a href="#" data-section="buses">🚌 All Buses</a></li>
+                <li><a href="#" data-section="add-bus">➕ Add Bus</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-title">Bookings</div>
+            <ul class="sidebar-nav">
+                <li><a href="#" data-section="bookings">🎫 All Bookings</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-section" style="margin-top:auto;padding-top:2rem">
+            <ul class="sidebar-nav">
+                <li><a href="index.html">🏠 Back to Site</a></li>
+                <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+
+        <!-- Dashboard Section -->
+        <div id="section-dashboard" class="admin-section active">
+            <h2>📊 Dashboard</h2>
+            <div class="stats-grid" style="margin-bottom:2rem">
+                <div class="stat-card">
+                    <span class="stat-icon">🚌</span>
+                    <span class="stat-number" id="totalBuses">—</span>
+                    <span class="stat-label">Total Buses</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🎫</span>
+                    <span class="stat-number" id="totalBookings">—</span>
+                    <span class="stat-label">Total Bookings</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">💰</span>
+                    <span class="stat-number" id="totalRevenue">—</span>
+                    <span class="stat-label">Total Revenue</span>
+                </div>
+            </div>
+            <div style="padding:2rem;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg)">
+                <h3 style="font-family:var(--font-display);font-weight:700;margin-bottom:1rem">Quick Actions</h3>
+                <div style="display:flex;gap:1rem;flex-wrap:wrap">
+                    <button class="btn btn-primary" onclick="document.querySelector('[data-section=add-bus]').click()">➕ Add New Bus</button>
+                    <button class="btn btn-secondary" onclick="document.querySelector('[data-section=buses]').click()">🚌 Manage Buses</button>
+                    <button class="btn btn-secondary" onclick="document.querySelector('[data-section=bookings]').click()">🎫 View Bookings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Buses Section -->
+        <div id="section-buses" class="admin-section">
+            <h2>🚌 All Buses</h2>
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Bus Name</th>
+                            <th>Number</th>
+                            <th>Route</th>
+                            <th>Departure</th>
+                            <th>Price</th>
+                            <th>Seats</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminBusesTable">
+                        <tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Add Bus Section -->
+        <div id="section-add-bus" class="admin-section">
+            <h2>➕ Add New Bus</h2>
+            <div class="booking-card">
+                <div id="addBusAlert" class="alert"></div>
+                <form id="addBusForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Bus Name</label>
+                            <input type="text" id="busName" placeholder="e.g. Rajdhani Express" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Bus Number</label>
+                            <input type="text" id="busNumber" placeholder="e.g. BUS-009" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Source City</label>
+                            <input type="text" id="busSource" placeholder="e.g. Mumbai" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Destination City</label>
+                            <input type="text" id="busDest" placeholder="e.g. Pune" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Departure Time</label>
+                            <input type="time" id="busDeparture" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Arrival Time</label>
+                            <input type="time" id="busArrival" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ticket Price (₹)</label>
+                            <input type="number" id="busPrice" placeholder="e.g. 500" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Total Seats</label>
+                            <input type="number" id="busSeats" placeholder="e.g. 40" min="1" max="100" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Bus Type</label>
+                        <select id="busType" required>
+                            <option value="AC">AC</option>
+                            <option value="Non-AC">Non-AC</option>
+                            <option value="Sleeper">Sleeper</option>
+                            <option value="Semi-Sleeper">Semi-Sleeper</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" id="addBusBtn">
+                        ➕ Add Bus
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- All Bookings Section -->
+        <div id="section-bookings" class="admin-section">
+            <h2>🎫 All Bookings</h2>
+            <div class="data-table-wrap" style="overflow-x:auto">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Bus</th>
+                            <th>Route</th>
+                            <th>Passenger</th>
+                            <th>Seat</th>
+                            <th>Travel Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminBookingsTable">
+                        <tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- Edit Bus Modal -->
+<div class="modal-overlay" id="editBusModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>✏️ Edit Bus</h3>
+            <button class="modal-close" onclick="closeEditModal()">✕</button>
+        </div>
+        <form id="editBusForm">
+            <input type="hidden" id="editBusId">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Bus Name</label>
+                    <input type="text" id="editBusName" required>
+                </div>
+                <div class="form-group">
+                    <label>Bus Number</label>
+                    <input type="text" id="editBusNumber" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Source</label>
+                    <input type="text" id="editBusSource" required>
+                </div>
+                <div class="form-group">
+                    <label>Destination</label>
+                    <input type="text" id="editBusDest" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Departure</label>
+                    <input type="time" id="editBusDeparture" required>
+                </div>
+                <div class="form-group">
+                    <label>Arrival</label>
+                    <input type="time" id="editBusArrival" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="editBusPrice" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Seats Available</label>
+                    <input type="number" id="editBusSeats" min="0" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Total Seats</label>
+                    <input type="number" id="editTotalSeats" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Bus Type</label>
+                    <select id="editBusType" required>
+                        <option value="AC">AC</option>
+                        <option value="Non-AC">Non-AC</option>
+                        <option value="Sleeper">Sleeper</option>
+                        <option value="Semi-Sleeper">Semi-Sleeper</option>
+                    </select>
+                </div>
+            </div>
+            <div style="display:flex;gap:1rem;margin-top:0.5rem">
+                <button type="submit" class="btn btn-primary btn-lg" id="editBusBtn" style="flex:1">💾 Update Bus</button>
+                <button type="button" class="btn btn-secondary btn-lg" onclick="closeEditModal()" style="flex:1">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
